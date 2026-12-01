@@ -24,7 +24,19 @@ private:
     Node* root_;
 public:
     BST(Node* r=nullptr):root_(r){}
-    void insert(int v){
+    Node* Search(int v)const{
+        Node* p=root_;
+        while(p!=nullptr && p->Value()!=v){
+            if(v>p->Value()){
+                p=p->Rchild();
+            }
+            else{
+                 p=p->Lchild();
+            }
+        }
+        return p;
+    }
+    void Insert(int v){
         Node* p=root_;
         Node* fa=nullptr;
         while(p!=nullptr){
@@ -77,7 +89,7 @@ int main(){
     }
     BST tree;
     for(int& x:arr){
-        tree.insert(x);
+        tree.Insert(x);
     }
     tree.InOrder();
     return 0;
