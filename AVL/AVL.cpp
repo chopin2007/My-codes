@@ -3,6 +3,7 @@
 #include<queue>
 #include<string>
 #include<sstream>
+#include<algorithm>
 
 class Node{
 public:
@@ -150,8 +151,10 @@ public:
         else{
             delParent->right=next;
         }
+        delete delNode;
         for(int i=paths.size()-1;i>=0;i--){
             Node* cur=paths[i];
+            int preh=cur->height;
             UpdateHeight(cur);
             if(GetHeight(cur->left)-GetHeight(cur->right)==2){
                 if(GetHeight(cur->left->left)<GetHeight(cur->left->right)){
@@ -175,6 +178,9 @@ public:
                 else{
                     paths[i-1]->right=cur;
                 }
+            }
+            if(cur->height==preh){
+                break;
             }
         }
     }
